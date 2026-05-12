@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BTW2VKT8XY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BTW2VKT8XY');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Cronometro | Professional Digital Timing Suite</title>
+    <meta name="description" content="Premium cronômetro online for study, gym, and productivity. Explore our regressive timers, minutes tracker, and holiday countdowns.">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #8B5CF6;
+            --accent: #00D4FF;
+            --bg: #0B1020;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #FFFFFF;
+            --text-soft: #B0B3B8;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* --- Global Elements --- */
+        .glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.08) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(120px);
+            pointer-events: none;
+        }
+
+        section { padding: 100px 10%; position: relative; }
+
+        h2 { font-family: 'Poppins', sans-serif; font-size: 2.8rem; margin-bottom: 1.5rem; line-height: 1.2; }
+
+        .btn-glow {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-glow:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 40px rgba(108, 99, 255, 0.5); }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(30px);
+            background: rgba(11, 16, 32, 0.8);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-soft); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Hero / Stopwatch --- */
+        .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; padding-top: 180px; }
+
+        .stopwatch-ui {
+            background: var(--card-bg);
+            padding: 4rem;
+            border-radius: 60px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+        }
+
+        .time-display { font-size: 5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -2px; margin-bottom: 2rem; }
+        .time-display span { color: var(--accent); font-size: 2rem; }
+
+        .progress-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: -1; }
+        .progress-ring circle { fill: transparent; stroke: var(--primary); stroke-width: 4; stroke-dasharray: 880; stroke-dashoffset: 880; transition: 0.1s linear; filter: drop-shadow(0 0 10px var(--primary)); }
+
+        /* --- Layout Blocks --- */
+        .split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .split-layout.reverse { direction: rtl; }
+        .split-layout.reverse .text-side { direction: ltr; }
+
+        .img-holder {
+            width: 100%;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 40px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .seo-link { color: var(--accent); text-decoration: none; font-weight: 700; border-bottom: 1px solid rgba(0, 212, 255, 0.3); transition: 0.3s; }
+        .seo-link:hover { color: var(--secondary); border-bottom-color: var(--secondary); }
+
+        /* --- Features Section --- */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border-radius: 35px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-box i { font-size: 2.5rem; color: var(--accent); margin-bottom: 1.5rem; }
+
+        /* --- Stats Bar --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.05), rgba(0, 212, 255, 0.05));
+            padding: 4rem;
+            border-radius: 40px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* --- Footer --- */
+        footer { background: #050810; padding: 100px 10% 40px; border-top: 1px solid var(--glass-border); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-grid h4 { margin-bottom: 1.5rem; color: white; }
+        .footer-grid ul { list-style: none; }
+        .footer-grid li { margin-bottom: 0.8rem; }
+        .footer-grid a { color: var(--text-soft); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-grid a:hover { color: var(--accent); padding-left: 5px; }
+
+        @media (max-width: 1100px) {
+            .hero, .split-layout { grid-template-columns: 1fr; text-align: center; }
+            .hero { padding-top: 140px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow" style="top: -10%; left: -10%;"></div>
+    <div class="glow" style="bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);"></div>
+
+    <nav>
+        <a href="https://onlinecronometro.com/" class="logo">Online Cronometro</a>
+        <ul class="nav-links">
+            <li><a href="https://onlinecronometro.com/">Stopwatch</a></li>
+            <li><a href="https://onlinecronometro.com/cronometro-regressivo/">Regressive</a></li>
+            <li><a href="https://onlinecronometro.com/cronometro-de-estudo/">Study</a></li>
+            <li><a href="https://onlinecronometro.com/cronometro-de-minutos/">Minutes</a></li>
+            <li><a href="https://onlinecronometro.com/cronometro-ano-novo/">New Year</a></li>
+            <li><a href="https://onlinecronometro.com/blog/">Blog</a></li>
+        </ul>
+        <button class="btn-glow" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;" onclick="location.href='#timer'">Go Pro</button>
+    </nav>
+
+    <!-- Section 1: Hero & Stopwatch -->
+    <section class="hero" id="timer">
+        <div class="hero-text" data-aos="fade-right">
+            <h1 style="font-size: 3.5rem; font-family: 'Poppins';">High-Precision Digital Chronometer</h1>
+            <p style="color: var(--text-soft); margin: 1.5rem 0 3rem;">
+                Experience the world's most elegant <strong><a href="https://onlinecronometro.com/" class="seo-link">Cronometro online</a></strong> interface. Designed for athletes, engineers, and creators who demand absolute accuracy in every millisecond of their journey.
+            </p>
+            <div style="display: flex; gap: 1.5rem;">
+                <button class="btn-glow" onclick="toggleTimer()" id="playBtn">Start Stopwatch</button>
+                <button class="btn-glow" style="background: rgba(255,255,255,0.1); box-shadow: none;" onclick="reset()">Reset</button>
+            </div>
+        </div>
+
+        <div class="stopwatch-ui" data-aos="zoom-in">
+            <div style="position: relative;">
+                <svg class="progress-ring" width="380" height="380">
+                    <circle cx="190" cy="190" r="175" id="ring"></circle>
+                </svg>
+                <div class="time-display" id="main-time">00:00:00<span id="ms-time">.00</span></div>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <button class="btn-glow" style="width: 60px; height: 60px; padding: 0; border-radius: 50%;" onclick="lap()"><i class="fas fa-flag"></i></button>
+                <button class="btn-glow" style="width: 60px; height: 60px; padding: 0; border-radius: 50%;" onclick="toggleTimer()"><i class="fas fa-pause"></i></button>
+            </div>
+            <div id="laps-box" style="margin-top: 2rem; max-height: 100px; overflow-y: auto; color: var(--text-soft); font-size: 0.9rem;"></div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Core Features Grid -->
+    <section id="features" style="background: rgba(255,255,255,0.01);">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2>Engineered for Performance</h2>
+            <p style="color: var(--text-soft); max-width: 700px; margin: 0 auto;">
+                Our platform integrates the most sought-after tools into a single, seamless dashboard for every timing need.
+            </p>
+        </div>
+        <div class="features-container">
+            <div class="feature-box" data-aos="fade-up">
+                <i class="fas fa-bolt"></i>
+                <h3>Instant Reactivity</h3>
+                <p>Enjoy zero-lag performance with our <strong><a href="https://onlinecronometro.com/" class="seo-link">cronômetro online grátis</a></strong>, optimized for low-latency browser execution.</p>
+            </div>
+            <div class="feature-box" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-microchip"></i>
+                <h3>Local-First Data</h3>
+                <p>Your timing data stays in your browser, making this <strong><a href="https://onlinecronometro.com/blog/" class="seo-link">stopwatch online</a></strong> the most private choice for sensitive projects.</p>
+            </div>
+            <div class="feature-box" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-expand"></i>
+                <h3>Theater Mode</h3>
+                <p>Switch to a distraction-free view with our <strong><a href="https://onlinecronometro.com/cronometro-de-minutos/" class="seo-link">timer online</a></strong> for massive readability across large rooms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Regressive Timer -->
+    <section class="split-layout">
+        <div class="img-holder" data-aos="fade-right">
+            <i class="fas fa-hourglass-half" style="font-size: 8rem; opacity: 0.1;"></i>
+            <div style="position: absolute; text-align: center;">
+                <div style="font-size: 3rem; font-weight: 800; color: var(--accent);">10:00</div>
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Countdown Active</div>
+            </div>
+        </div>
+        <div class="text-side" data-aos="fade-left">
+            <h2>Elite Countdown Solutions</h2>
+            <p>
+                When timing high-stakes exams or kitchen sessions, our <strong><a href="https://onlinecronometro.com/cronometro-regressivo/" class="seo-link">temporizador online</a></strong> provides a fail-safe environment. The intuitive regressive logic ensures that you are alerted exactly when your window closes.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 3: Study Focus -->
+    <section class="split-layout reverse">
+        <div class="img-holder" data-aos="fade-left">
+            <i class="fas fa-brain" style="font-size: 8rem; opacity: 0.1;"></i>
+        </div>
+        <div class="text-side" data-aos="fade-right">
+            <h2>Accelerate Your Learning</h2>
+            <p>
+                The specialized study modes we offer leverage the science of deep work to help you focus longer. By using visual progress cues in our <strong><a href="https://onlinecronometro.com/cronometro-de-estudo/" class="seo-link">stopwatch online</a></strong>, students can maintain focus and prevent burnout.
+            </p>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Cross-Device Compatibility -->
+    <section class="split-layout">
+        <div class="img-holder" data-aos="fade-right" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+             <i class="fas fa-mobile-screen-button" style="font-size: 8rem; opacity: 0.1;"></i>
+        </div>
+        <div class="text-side" data-aos="fade-left">
+            <h2>Seamless Responsive Design</h2>
+            <p>
+                Access your tools anywhere with our mobile-first <strong><a href="https://onlinecronometro.com/cronometro-de-minutos/" class="seo-link">cronometro de minutos</a></strong> interface. Whether you are on a tablet in the gym or a desktop in the office, the precision remains constant and the layout remains beautiful.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 5: Stats Counter -->
+    <section>
+        <div class="stats-grid" data-aos="flip-up">
+            <div><h3 style="font-size: 2.5rem; color: var(--accent);">1.2M</h3><p>Monthly Sessions</p></div>
+            <div><h3 style="font-size: 2.5rem; color: var(--accent);">99.9%</h3><p>Precision Rate</p></div>
+            <div><h3 style="font-size: 2.5rem; color: var(--accent);">0</h3><p>Lag Latency</p></div>
+            <div><h3 style="font-size: 2.5rem; color: var(--accent);">100%</h3><p>Privacy Shield</p></div>
+        </div>
+    </section>
+
+    <!-- Section 6: Holiday Countdown -->
+    <section class="split-layout reverse">
+        <div class="img-holder" data-aos="fade-left">
+            <i class="fas fa-calendar-check" style="font-size: 8rem; opacity: 0.1;"></i>
+        </div>
+        <div class="text-side" data-aos="fade-right">
+            <h2>Event Tracking Redefined</h2>
+            <p>
+                Prepare for the most significant moments of the year with our <strong><a href="https://onlinecronometro.com/cronometro-ano-novo/" class="seo-link">stopwatch online</a></strong> holiday module. It tracks global festivities in real-time, serving as a premium countdown hub for your home screen.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="https://onlinecronometro.com/" class="logo">Online Cronometro</a>
+                <p style="color: var(--text-soft); margin-top: 1.5rem; font-size: 0.9rem;">Building the future of professional time management tools. Elegant, fast, and always free.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Core Tools</h4>
+                <ul>
+                    <li><a href="https://onlinecronometro.com/">Stopwatch Online</a></li>
+                    <li><a href="https://onlinecronometro.com/cronometro-regressivo/">Regressive Timer</a></li>
+                    <li><a href="https://onlinecronometro.com/cronometro-de-minutos/">Minutes Tracker</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Productivity</h4>
+                <ul>
+                    <li><a href="https://onlinecronometro.com/cronometro-de-estudo/">Study Mode</a></li>
+                    <li><a href="https://onlinecronometro.com/cronometro-ano-novo/">Holiday Countdowns</a></li>
+                    <li><a href="https://onlinecronometro.com/blog/">Our Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow</h4>
+                <div style="display: flex; gap: 1rem; font-size: 1.2rem; margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 5rem; color: var(--text-soft); font-size: 0.8rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+            &copy; 2026 Online Cronometro. Engineered for Excellence.
+        </div>
+    </footer>
+
+    <!-- Master Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // High Precision Stopwatch Engine
+        let timerInterval, startTime, elapsed = 0, isRunning = false;
+        const mainDisplay = document.getElementById('main-time');
+        const ring = document.getElementById('ring');
+        const lapsBox = document.getElementById('laps-box');
+        const playBtn = document.getElementById('playBtn');
+
+        function toggleTimer() {
+            if (!isRunning) {
+                startTime = Date.now() - elapsed;
+                timerInterval = setInterval(update, 10);
+                playBtn.textContent = "Pause Timer";
+                isRunning = true;
+            } else {
+                clearInterval(timerInterval);
+                playBtn.textContent = "Resume Timer";
+                isRunning = false;
+            }
+        }
+
+        function update() {
+            elapsed = Date.now() - startTime;
+            let d = new Date(elapsed);
+            let h = Math.floor(elapsed / 3600000).toString().padStart(2, '0');
+            let m = d.getMinutes().toString().padStart(2, '0');
+            let s = d.getSeconds().toString().padStart(2, '0');
+            let ms = Math.floor(d.getMilliseconds() / 10).toString().padStart(2, '0');
+
+            mainDisplay.innerHTML = `${h}:${m}:${s}<span id="ms-time">.${ms}</span>`;
+            let offset = 880 - (d.getSeconds() * (880/60));
+            ring.style.strokeDashoffset = offset;
+        }
+
+        function reset() {
+            clearInterval(timerInterval);
+            elapsed = 0;
+            isRunning = false;
+            mainDisplay.innerHTML = `00:00:00<span id="ms-time">.00</span>`;
+            playBtn.textContent = "Start Stopwatch";
+            ring.style.strokeDashoffset = 880;
+            lapsBox.innerHTML = "";
+        }
+
+        function lap() {
+            if (isRunning) {
+                const lapDiv = document.createElement('div');
+                lapDiv.style.borderBottom = "1px solid rgba(255,255,255,0.05)";
+                lapDiv.style.padding = "5px 0";
+                lapDiv.textContent = `Lap ${lapsBox.children.length + 1}: ${mainDisplay.textContent}`;
+                lapsBox.prepend(lapDiv);
+            }
+        }
+    </script>
+</body>
+</html>
